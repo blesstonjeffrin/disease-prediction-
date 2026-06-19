@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard - BLESSTON Portal">
+    <title>Dashboard - BLESSTON</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <!-- Logo -->
+                <div class="navbar-logo">BLESSTON</div>
+
+                <!-- Navigation Menu -->
+                <div class="navbar-menu">
+                    <a href="#dashboard" class="nav-link active">Dashboard</a>
+                    <a href="#profile" class="nav-link">Profile</a>
+                    <a href="#settings" class="nav-link">Settings</a>
+                </div>
+
+                <!-- User Menu -->
+                <div class="navbar-user">
+                    <span class="user-info">
+                        <span class="user-name" id="userName"></span>
+                        <span class="user-email" id="userEmail"></span>
+                    </span>
+                    <button id="logoutBtn" class="btn btn-logout">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Welcome Section -->
+            <section class="dashboard-section welcome-section">
+                <div class="welcome-card">
+                    <h1>Welcome, <span id="welcomeName"></span>!</h1>
+                    <p class="welcome-text">You are now logged into BLESSTON Portal</p>
+                    <p class="welcome-subtext">Access your account and manage your settings</p>
+                </div>
+            </section>
+
+            <!-- Dashboard Grid -->
+            <section class="dashboard-section">
+                <h2>Quick Access</h2>
+                <div class="dashboard-grid">
+                    <!-- Profile Card -->
+                    <div class="dashboard-card">
+                        <div class="card-icon">👤</div>
+                        <h3>Profile</h3>
+                        <p>View and edit your profile information</p>
+                        <button class="btn btn-secondary" onclick="scrollToSection('profile')">View Profile</button>
+                    </div>
+
+                    <!-- Account Security Card -->
+                    <div class="dashboard-card">
+                        <div class="card-icon">🔒</div>
+                        <h3>Account Security</h3>
+                        <p>Manage your password and security settings</p>
+                        <button class="btn btn-secondary" onclick="scrollToSection('settings')">Change Password</button>
+                    </div>
+
+                    <!-- Activity Log Card -->
+                    <div class="dashboard-card">
+                        <div class="card-icon">📊</div>
+                        <h3>Activity</h3>
+                        <p>View your recent account activity</p>
+                        <button class="btn btn-secondary">View Activity</button>
+                    </div>
+
+                    <!-- Support Card -->
+                    <div class="dashboard-card">
+                        <div class="card-icon">💬</div>
+                        <h3>Support</h3>
+                        <p>Get help with your account</p>
+                        <button class="btn btn-secondary">Contact Support</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="dashboard-section">
+                <h2>User Profile</h2>
+                <div class="info-card">
+                    <div class="info-group">
+                        <label>Full Name</label>
+                        <p id="profileName" class="info-value">-</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Email Address</label>
+                        <p id="profileEmail" class="info-value">-</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Account Created</label>
+                        <p id="profileCreated" class="info-value">-</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Last Login</label>
+                        <p id="profileLastLogin" class="info-value">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="dashboard-section">
+                <h2>Account Settings</h2>
+                <div class="settings-card">
+                    <!-- Change Password Form -->
+                    <div class="settings-group">
+                        <h3>Change Password</h3>
+                        <form id="changePasswordForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input 
+                                    type="password" 
+                                    id="currentPassword" 
+                                    name="currentPassword" 
+                                    placeholder="Enter your current password"
+                                    required
+                                >
+                                <span class="form-error" id="currentPasswordError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input 
+                                    type="password" 
+                                    id="newPassword" 
+                                    name="newPassword" 
+                                    placeholder="Enter a new password"
+                                    required
+                                >
+                                <span class="form-error" id="newPasswordError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmNewPassword">Confirm New Password</label>
+                                <input 
+                                    type="password" 
+                                    id="confirmNewPassword" 
+                                    name="confirmNewPassword" 
+                                    placeholder="Confirm your new password"
+                                    required
+                                >
+                                <span class="form-error" id="confirmNewPasswordError"></span>
+                            </div>
+
+                            <div id="passwordMessage" class="error-message" style="display: none;"></div>
+                            <div id="passwordSuccess" class="success-message" style="display: none;"></div>
+
+                            <button type="submit" class="btn btn-primary">Update Password</button>
+                        </form>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="settings-group danger-zone">
+                        <h3>Danger Zone</h3>
+                        <p class="danger-text">These actions cannot be undone</p>
+                        <button id="deleteAccountBtn" class="btn btn-danger">Delete Account</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>&copy; 2024 BLESSTON. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js"></script>
+
+    <!-- Authentication Module -->
+    <script type="module" src="auth.js"></script>
+
+    <!-- Dashboard Page Script -->
+    <script type="module">
+        import { 
+            checkAuthState, 
+            logoutUser, 
+            getUserInfo, 
+            updatePassword,
+            deleteAccount
+        } from './auth.js';
+
+        /**
+         * Initialize dashboard on page load
+         */
+        window.addEventListener('load', () => {
+            checkAuthState(async (user) => {
+                if (!user) {
+                    // User is not logged in, redirect to login page
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                // User is logged in, load their information
+                try {
+                    const userInfo = await getUserInfo(user.uid);
+
+                    // Display user information
+                    const fullName = userInfo?.fullName || user.displayName || 'User';
+                    const email = user.email;
+
+                    document.getElementById('userName').textContent = fullName;
+                    document.getElementById('userEmail').textContent = email;
+                    document.getElementById('welcomeName').textContent = fullName.split(' ')[0];
+                    document.getElementById('profileName').textContent = fullName;
+                    document.getElementById('profileEmail').textContent = email;
+
+                    // Display account creation date
+                    const createdDate = new Date(user.metadata.creationTime).toLocaleDateString();
+                    document.getElementById('profileCreated').textContent = createdDate;
+
+                    // Display last login date
+                    const lastLoginDate = new Date(user.metadata.lastSignInTime).toLocaleDateString();
+                    document.getElementById('profileLastLogin').textContent = lastLoginDate;
+
+                    console.log('Dashboard loaded for user:', email);
+                } catch (error) {
+                    console.error('Error loading user info:', error);
+                }
+            });
+        });
+
+        /**
+         * Scroll to a specific section
+         * @param {string} sectionId - ID of the section to scroll to
+         */
+        window.scrollToSection = (sectionId) => {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        /**
+         * Handle logout button click
+         */
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            if (confirm('Are you sure you want to logout?')) {
+                try {
+                    await logoutUser();
+                    console.log('User logged out successfully');
+                    // Redirect to login page
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    alert('Error logging out. Please try again.');
+                }
+            }
+        });
+
+        /**
+         * Handle change password form submission
+         */
+        document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            const passwordMessage = document.getElementById('passwordMessage');
+            const passwordSuccess = document.getElementById('passwordSuccess');
+
+            // Validate form
+            let isValid = true;
+
+            if (!currentPassword) {
+                document.getElementById('currentPasswordError').textContent = 'Current password is required';
+                isValid = false;
+            } else {
+                document.getElementById('currentPasswordError').textContent = '';
+            }
+
+            if (!newPassword) {
+                document.getElementById('newPasswordError').textContent = 'New password is required';
+                isValid = false;
+            } else if (newPassword.length < 6) {
+                document.getElementById('newPasswordError').textContent = 'Password must be at least 6 characters';
+                isValid = false;
+            } else {
+                document.getElementById('newPasswordError').textContent = '';
+            }
+
+            if (newPassword !== confirmPassword) {
+                document.getElementById('confirmNewPasswordError').textContent = 'Passwords do not match';
+                isValid = false;
+            } else {
+                document.getElementById('confirmNewPasswordError').textContent = '';
+            }
+
+            if (!isValid) return;
+
+            try {
+                await updatePassword(currentPassword, newPassword);
+                passwordSuccess.textContent = 'Password updated successfully!';
+                passwordSuccess.style.display = 'block';
+                passwordMessage.style.display = 'none';
+                document.getElementById('changePasswordForm').reset();
+
+                setTimeout(() => {
+                    passwordSuccess.style.display = 'none';
+                }, 3000);
+            } catch (error) {
+                console.error('Password update error:', error);
+                
+                if (error.code === 'auth/wrong-password') {
+                    passwordMessage.textContent = 'Current password is incorrect';
+                } else {
+                    passwordMessage.textContent = error.message || 'Failed to update password';
+                }
+                
+                passwordMessage.style.display = 'block';
+                passwordSuccess.style.display = 'none';
+            }
+        });
+
+        /**
+         * Handle delete account button click
+         */
+        document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
+            const confirmed = confirm('Are you sure you want to delete your account? This action cannot be undone.');
+            
+            if (!confirmed) return;
+
+            const doubleConfirmed = confirm('This will permanently delete all your data. Type "DELETE" in the next prompt to confirm.');
+            
+            if (!doubleConfirmed) return;
+
+            const userInput = prompt('Type "DELETE" to confirm account deletion:');
+            
+            if (userInput === 'DELETE') {
+                try {
+                    await deleteAccount();
+                    alert('Account deleted successfully. Redirecting...');
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Account deletion error:', error);
+                    
+                    if (error.code === 'auth/requires-recent-login') {
+                        alert('For security reasons, please logout and login again before deleting your account.');
+                    } else {
+                        alert('Error deleting account: ' + error.message);
+                    }
+                }
+            }
+        });
+
+        /**
+         * Active navigation link on scroll
+         */
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.dashboard-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            sections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top >= 0 && rect.top <= 200) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    if (index === 0) {
+                        navLinks[0].classList.add('active');
+                    } else if (section.id === 'profile') {
+                        navLinks[1].classList.add('active');
+                    } else if (section.id === 'settings') {
+                        navLinks[2].classList.add('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
